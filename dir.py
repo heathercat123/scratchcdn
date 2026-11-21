@@ -6,7 +6,8 @@ def writeFolder(path):
         if os.path.isdir(full_path):
             writeFolder(full_path)
         else:
-            f.write('https://scratch.mit.edu/scratchr2/static' + full_path[24:].replace('\\', '/') + '\n')
+            # Nov 20th 2026: Have to use cdn.scratch.mit.edu now
+            f.write('https://cdn.scratch.mit.edu/scratchr2/static' + full_path[24:].replace('\\', '/') + '\n')
 
 f = open("wget.txt", "w")
 f.write('# Usage: wget --no-check-certificate -i wget.txt -x\n')

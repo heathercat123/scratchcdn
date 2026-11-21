@@ -61,9 +61,6 @@ $(document).on("accountnavready", function(e){
     if (unsupported) {
       var $browser_template = $(_.template($('#template-unsupported-browser').html())());
       $browser_template.insertAfter($('.confirm-email'));
-    } else if (bowser.msie && bowser.version < 9) {
-      var $browser_template = $(_.template($('#template-unsupported-msie').html())());
-      $browser_template.insertAfter($('.confirm-email'));
     }
   }
 
