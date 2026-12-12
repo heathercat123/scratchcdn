@@ -31,7 +31,17 @@ Scratch.UserProfile.Router = Backbone.Router.extend({
 
   profile: function(comment_id) {
     this.profileView.render();
-    this.commentView = new Scratch.Comments({el: $('#comments'), scrollTo: comment_id, type: 'user', typeId: Scratch.INIT_DATA.PROFILE.model.id});
+    if (!this.commentView) {
+      this.commentView = new Scratch.Comments({el: $('#comments'), scrollTo: comment_id, type: 'user', typeId: Scratch.INIT_DATA.PROFILE.model.id});
+    } else if (comment_id && this.commentView.$commentContainer) {
+      // Reuse the existing view so its event handlers are not bound twice
+      var selector = '#comments' + comment_id;
+      if (this.commentView.$(selector).length) {
+        this.commentView.scrollTo(selector);
+      } else {
+        this.commentView.getNextPage(selector);
+      }
+    }
   },
 
 
